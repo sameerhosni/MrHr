@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "Availo",
+    "slug": "availo",
+    "scheme": "availo",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.availo.mobile",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Used to secure your check-in.",
+        "NSLocationWhenInUseUsageDescription": "Used to verify your check-in location.",
+        "NSMicrophoneUsageDescription": "Used to enroll your voice signature.",
+        "NSCameraUsageDescription": "Used to enroll your face."
+      }
+    },
+    "android": {
+      "package": "com.availo.mobile",
+      "usesCleartextTraffic": true,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "RECORD_AUDIO",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT",
+        "CAMERA"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        { "cameraPermission": "Used to enrol and verify your face for check-in." }
+      ],
+      [
+        "expo-av",
+        { "microphonePermission": "Used to enrol and verify your voice for check-in." }
+      ],
+      "expo-notifications",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Availo to save streak share images to your photo library.",
+          "savePhotosPermission": "Allow Availo to save streak share images to your photo library."
+        }
+      ],
+      "./plugins/withExpoCameraMaven",
+      "expo-font",
+      "@react-native-community/datetimepicker",
+      "expo-asset"
+    ],
+    "extra": {
+      "apiUrl": "http://8.213.42.249"
+    },
+    "experiments": { "typedRoutes": false }
+  }
+}

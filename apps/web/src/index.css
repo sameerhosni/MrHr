@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-surface-alt text-ink font-sans antialiased;
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-xl border border-surface-sunken px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand;
+  }
+  .primaryBtn {
+    @apply w-full bg-brand text-white rounded-xl py-2.5 font-semibold disabled:opacity-60;
+  }
+}

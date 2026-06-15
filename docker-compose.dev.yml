@@ -1,0 +1,6 @@
+services:
+  api:
+    environment:
+      NODE_ENV: development
+      AUTHENTICA_MOCK_OTP_ENABLED: true
+      AUTHENTICA_MOCK_OTP: 1234

@@ -1,0 +1,52 @@
+services:
+  mongo:
+    image: mongo:8.0
+    command: ["mongod", "--bind_ip_all"]
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - path: ./apps/api/.env
+        required: false
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongo:27017/availo
+      AUTHENTICA_BASE_URL: https://api.authentica.sa/api/v2
+      AUTHENTICA_API_KEY: $2y$10$3ft8erdczLV/vlknErwOIu/gyYI1.L9RE4rw2pwssB4GZzczc1EUS
+      AUTHENTICA_DEFAULT_CHANNEL: sms
+      AUTHENTICA_DEFAULT_TEMPLATE_ID: 1
+      SMTP_HOST: smtp.gmail.com
+      SMTP_PORT: 587
+      SMTP_SECURE: false
+      SMTP_USER: kolaarunkumar1@gmail.com
+      SMTP_PASSWORD: ueemxjezuxxiuppn
+      EMAIL_FROM: kolaarunkumar1@gmail.com
+      EMAIL_FROM_NAME: Availo WorkForce
+      APP_URL: http://8.213.42.249
+      AUTHENTICA_MOCK_OTP_ENABLED: true
+      AUTHENTICA_MOCK_OTP: 1234
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mongo
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+
+volumes:
+  mongo_data:

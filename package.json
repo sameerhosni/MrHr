@@ -1,0 +1,23 @@
+{
+  "name": "availo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WorkForce Attendance App (Journey Tracker) monorepo",
+  "packageManager": "pnpm@10.33.2",
+  "scripts": {
+    "dev:api": "pnpm --filter @availo/api dev",
+    "dev:web": "pnpm --filter @availo/web dev",
+    "dev:mobile": "pnpm --filter @availo/mobile start",
+    "seed": "pnpm --filter @availo/api seed",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=10"
+  }
+}
